@@ -40,7 +40,55 @@ If any Error, correct it in code and execute again
 Verify the generated waveform using Tabulation and Model Waveform
 
 PROGRAM:
+'''
+clc;
+clear;
+close;
 
+t = 0:0.005:2*%pi;
+x = 7*cos(5*t);
+
+subplot(3,2,1);
+plot(t,x);
+xgrid();
+title("Input Cosine Signal");
+xlabel("Time");
+ylabel("Amplitude");
+
+au = xcorr(x,x);
+subplot(3,2,2);
+plot(au);
+xgrid();
+title("Auto-Correlation");
+xlabel("Lag");
+ylabel("Correlation");
+
+v = fft(au);
+subplot(3,2,3);
+plot(abs(v));
+xgrid();
+title("FFT of Auto-Correlation");
+xlabel("Frequency");
+ylabel("Magnitude");
+
+fw = fft(x);
+subplot(3,2,4);
+plot(abs(fw));
+xgrid();
+title("FFT of Input Signal");
+xlabel("Frequency");
+ylabel("Magnitude");
+
+fw2 = (abs(fw)).^2;
+subplot(3,2,5);
+plot(fw2);
+xgrid();
+title("Power Spectral Density");
+xlabel("Frequency");
+ylabel("Power");
+'''
 OUTPUT:
+<img width="346" height="366" alt="image" src="https://github.com/user-attachments/assets/3deba1be-edf6-4167-938f-dcbd22c01aac" />
 
 RESULT:
+Thus, the autocorrelation was successfully simulated and verified using Scilab.
