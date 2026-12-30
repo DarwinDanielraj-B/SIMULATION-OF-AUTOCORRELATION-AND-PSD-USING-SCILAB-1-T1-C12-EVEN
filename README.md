@@ -40,7 +40,7 @@ If any Error, correct it in code and execute again
 Verify the generated waveform using Tabulation and Model Waveform
 
 PROGRAM:
-'''
+```
 clc;
 clear;
 close;
@@ -86,7 +86,7 @@ xgrid();
 title("Power Spectral Density");
 xlabel("Frequency");
 ylabel("Power");
-'''
+```
 OUTPUT:
 <img width="346" height="366" alt="image" src="https://github.com/user-attachments/assets/3deba1be-edf6-4167-938f-dcbd22c01aac" />
 
